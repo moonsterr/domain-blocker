@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Whitelist Gate",
+  "version": "2.1",
+  "description": "Blocks all sites except whitelisted ones and asks to allow",
+  "permissions": ["storage", "tabs", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
