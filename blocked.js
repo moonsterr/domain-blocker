@@ -27,8 +27,17 @@ document.getElementById('allow').onclick = async () => {
 };
 
 // Immediately closes the tab
-document.getElementById('never').onclick = () => {
-  window.close();
+document.getElementById('never').onclick = async () => {
+  const params = new URLSearchParams(window.location.search);
+  const blockedUrl = params.get('url');
+  const host = new URL(blockedUrl).hostname;
+
+  const { blacklist = [] } = await chrome.storage.local.get('blacklist');
+  if (!blacklist.includes(host)) {
+    blacklist.push(host);
+    await chrome.storage.local.set({ blacklist });
+  }
+  window.close(); // Close the block page
 };
 
 document.getElementById('cancel').onclick = () => {
